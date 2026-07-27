@@ -100,7 +100,11 @@ AI Project Team Finder
 <h1>Find Your Perfect Project Team</h1>
 <p>Connect with developers, designers and AI enthusiasts from around the world.</p>
 
-<button onclick="window.location.href='/team'">Find Team</button>
+<form action="/team" method="POST">
+    <input type="text" name="skill" placeholder="Enter your skill" required>
+    <br><br>
+    <button type="submit">Find Team</button>
+</form>
 </section>
 
 <section class="features">
