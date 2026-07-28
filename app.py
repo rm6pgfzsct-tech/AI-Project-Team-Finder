@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -6,9 +6,12 @@ app = Flask(__name__)
 def home():
     return render_template("index.html")
 
-@app.route("/team")
+@app.route("/team", methods=["GET", "POST"])
 def team():
-    return render_template("team.html")
+    skill = ""
+    if request.method == "POST":
+        skill = request.form.get("skill", "")
+    return render_template("team.html", skill=skill)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
